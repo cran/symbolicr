@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>get-started</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">get-started</h1>
+
+
+
+<p>Find non-linear formulas that fits your input data. You can
+systematically explore and memoize the possible formulas and it’s
+cross-validation performance, in a parallel and incremental fashon.
+Three interoperable search functions are available:</p>
+<ul>
+<li><code>random.search</code> performs a random exploration,</li>
+<li><code>genetic.search</code> employs a genetic optimization
+algorithm</li>
+<li><code>exaustive.search</code> explore all the space not already
+explored (WARNING may take a long time and doesn’t have intermediate
+save points.)</li>
+</ul>
+<p>The library is designed with a massive parallelization use in mind,
+that’s why you have a <code>base.filepath</code> for shared results
+among all parallel processors, and a <code>res.filepath</code> with
+local results only.</p>
+<p>Periodically, the multiple <code>res.filepath</code> will be joined
+together in a shared <code>base.filepath</code>.</p>
+<p>Let’s broke this down step by step.</p>
+<div id="load-the-library-and-set-up-the-data" class="section level2">
+<h2>Load the library and set-up the data</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(symbolicr)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>x1<span class="ot">&lt;-</span><span class="fu">runif</span>(<span class="dv">100</span>, <span class="at">min=</span><span class="dv">2</span>, <span class="at">max=</span><span class="dv">67</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>x2<span class="ot">&lt;-</span><span class="fu">runif</span>(<span class="dv">100</span>, <span class="at">min=</span><span class="fl">0.01</span>, <span class="at">max=</span><span class="fl">0.1</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">log10</span>(x1<span class="sc">^</span><span class="dv">2</span><span class="sc">*</span>x2) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">100</span>, <span class="dv">0</span>, <span class="fl">0.001</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x1=</span>x1, <span class="at">x2=</span>x2)</span></code></pre></div>
+</div>
+<div id="define-hyper-parameters" class="section level2">
+<h2>Define hyper-parameters</h2>
+<pre><code>l1.filepath &lt;- paste0(&#39;regression/regression&#39;,type,&#39;.exploration.l1.rData&#39;)
+# create file
+saveRDS(empty.sample(), l1.filepath)
+
+K=15
+N=30
+max.formula.len=2</code></pre>
+<p>Note that you can control the formula space, and the algorithm
+employed by just setting three variables</p>
+<ul>
+<li>seed</li>
+<li>formula.len</li>
+<li>n.squares</li>
+</ul>
+<p>Thus, you can run multiple independent search processes both on your
+computer or server-side with a command similar to this one</p>
+<pre><code>R --no-echo --no-restore --file=find_f.R --args 3 2 1006</code></pre>
+<p>That will run genetic search to find formulas of max len 3, and order
+up to 2.</p>
+<p>You just need to get the variables from command-line</p>
+<pre><code>options &lt;- commandArgs(trailingOnly = TRUE)
+
+formula.len &lt;- as.integer(options[1])
+n.squares &lt;- as.integer(options[2])
+seed &lt;- as.integer(options[3])</code></pre>
+<p>otherwise, you can hard-code them</p>
+<pre><code>best.n.squares &lt;- n.squares &lt;- 1
+best.formula.len &lt;- formula.len &lt;- 2
+seed=1010</code></pre>
+</div>
+<div id="define-rdata-file-for-checkpoint-save" class="section level2">
+<h2>Define rData file for checkpoint save</h2>
+<p>Used only in genetic and random search. Exaustive search will append
+the missing formulas to the file pointed by
+<code>base.filepath</code>.</p>
+<pre><code>if(seed &gt; 0){
+  res.filepath &lt;- file.path(out.folder, paste0(&#39;regression&#39;,type,&#39;.exploration.fl.&#39;,formula.len,&#39;.ord.&#39;,n.squares,&#39;seed.&#39;,seed,&#39;.rData&#39;))
+}</code></pre>
+</div>
+<div id="define-non-linear-transformations" class="section level2">
+<h2>Define non-linear transformations</h2>
+<ul>
+<li><code>rdf</code> is the full dataset</li>
+<li><code>x</code> is the variable to which we should apply the
+non-linearity</li>
+<li><code>z</code> is a list with <code>min</code> and
+<code>absmin</code> fields</li>
+</ul>
+<pre><code>transformations &lt;- list(
+  &quot;log&quot;=function(rdf, x, z){
+    log10(x)
+  },
+  &quot;log10&quot;=function(rdf, x, z){
+    log10(0.1+abs(z$min)+x)
+  },
+  &quot;log_fwhm_fcrn_p&quot;=function(rdf, x, z){
+    pos_x1 &lt;- abs(min(rdf$x1, na.rm = T)) + rdf$x1
+    log10(0.1 + abs(z$min) + x + pos_x1)
+  },
+  &quot;my_log10&quot;=function(rdf, x, z){
+    # WHATEVER fancy function you like
+    mask &lt;- rdf$x1 &gt; 0.1
+    mask[mask == 0] &lt;- NA
+    x.nyte &lt;- mask * x
+    l &lt;- log10(0.1+abs(z$min)+x.nyte)
+    l[is.na(l)] &lt;- 0
+    return(l)
+  },
+  &quot;inv&quot;=function(rdf, x, z){
+    1/(0.1+abs(z$min)+x)
+  },
+  &quot;sigmoid&quot;=function(rdf, x,z){
+    1 / ( 1 + exp(-x))
+  },
+  &quot;invsigmoid&quot;=function(rdf, x,z){
+    1/(1 + exp(x))
+  }
+)</code></pre>
+</div>
+<div id="start-symbolic-regression" class="section level2">
+<h2>Start symbolic regression</h2>
+<p>Based on seed value, run a different algorithm</p>
+<pre><code>if(seed == 0){
+  base.filepath &lt;- paste0(&#39;regression/regression&#39;,type,&#39;.exploration.l&#39;,formula.len,&#39;.rData&#39;)
+  res.new &lt;- exaustive.search(regressors.df, l.Fn,
+                         n.squares=n.squares,
+                         formula.len=formula.len,
+                         K=K, N=N, seed=seed,
+                         transformations=transformations,
+                         custom.abs.mins=list(),
+                         glob.filepath = base.filepath,
+                         chunk.size=NULL, cv.norm=T)
+}else if(seed &lt; 1000){
+  base.filepath &lt;- paste0(&#39;regression/regression&#39;,type,&#39;.exploration.l&#39;,formula.len,&#39;.rData&#39;)
+  # general &quot;random&quot; search to find good candidates
+  new.sample.res &lt;- random.search(regressors.df, l.Fn, n.squares, formula.len,
+                                  maxiter=10, K=K, N=N,
+                                  transformations=transformations,
+                                  glob.filepath = base.filepath,
+                                  local.filepath = res.filepath,
+                                  memoization=T, cv.norm = T)
+}else{
+  # genetic can change formula length
+  base.filepath &lt;- c(
+    l1.filepath,
+    l2.filepath,
+    l3.filepath#,
+    #l4.filepath
+  )
+
+  # finetuning procedure using genetic algorithm
+  best.vars.l &lt;- list(
+    c(&#39;log.x1&#39;)  )
+  best.finetuned &lt;- genetic.search(
+    regressors.df,
+    l.Fn,
+    n.squares=n.squares,
+    max.formula.len=max.formula.len,
+    maxiter=100,
+    transformations=transformations,
+    glob.filepath=base.filepath,
+    local.filepath=res.filepath,
+    memoization=T,
+    pcrossover=0.1,
+    pmutation=0.9,
+    seed=NULL,
+    keepBest=T,
+    K=K,
+    N=N,
+    popSize = 100,
+    best.vars.l=best.vars.l,
+    cv.norm = T
+  )
+}</code></pre>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
